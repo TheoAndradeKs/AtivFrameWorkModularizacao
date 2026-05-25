@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import '../widgets/botao.dart';
-
+import '../widgets/botao.dart'; 
 class TeladDesign extends StatefulWidget {
   @override
   State<TeladDesign> createState() => _TeladDesignState();
@@ -8,7 +7,7 @@ class TeladDesign extends StatefulWidget {
 
 class _TeladDesignState extends State<TeladDesign> {
   String mensagemFeedback = '';
-  Color corFeedback = Colors.transparent;
+  Color corFeedback = Colors.black;
   IconData? iconeFeedback;
 
   final String pergunta = 'Escolha uma opção';
@@ -19,9 +18,8 @@ class _TeladDesignState extends State<TeladDesign> {
     print('Opção selecionada: $respostaEscolhida');
 
     setState(() {
-      mensagemFeedback = 'Você escolheu: $respostaEscolhida';
-
-
+      mensagemFeedback = 'Você clicou em: $respostaEscolhida';
+      
       if (respostaEscolhida == 'Perfil') {
         corFeedback = Colors.blue;
         iconeFeedback = Icons.person;
@@ -62,42 +60,46 @@ class _TeladDesignState extends State<TeladDesign> {
         backgroundColor: cores.secondary,
         centerTitle: true,
       ),
-      body: Column(
-        children: [
-          TextosPergunta(pergunta),
-          
-          if (mensagemFeedback.isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 20.0),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  if (iconeFeedback != null)
-                    Icon(
-                      iconeFeedback,
-                      color: corFeedback,
-                      size: 30, 
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            TextosPergunta(pergunta),
+            
+            // Área que exibe o ícone e o texto do botão clicado
+            if (mensagemFeedback.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 20.0),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    if (iconeFeedback != null)
+                      Icon(
+                        iconeFeedback,
+                        color: corFeedback,
+                        size: 30, 
+                      ),
+                    const SizedBox(width: 10), 
+                    Text(
+                      mensagemFeedback,
+                      style: TextStyle(
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                        color: corFeedback,
+                      ),
                     ),
-                  const SizedBox(width: 10), 
-                  Text(
-                    mensagemFeedback,
-                    style: TextStyle(
-                      fontSize: 24,
-                      fontWeight: FontWeight.bold,
-                      color: corFeedback,
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
 
-          BotaoResposta(respostas[0], () => verificarResposta(respostas[0])),
-          BotaoResposta(respostas[1], () => verificarResposta(respostas[1])),
-          BotaoResposta(respostas[2], () => verificarResposta(respostas[2])),
-          BotaoResposta(respostas[3], () => verificarResposta(respostas[3])),
-          BotaoResposta(respostas[4], () => verificarResposta(respostas[4])),
-          const SizedBox(height: 50),
-        ],
+            // Botões que chamam a função passando o texto correspondente
+            BotaoResposta(respostas[0], () => verificarResposta(respostas[0])),
+            BotaoResposta(respostas[1], () => verificarResposta(respostas[1])),
+            BotaoResposta(respostas[2], () => verificarResposta(respostas[2])),
+            BotaoResposta(respostas[3], () => verificarResposta(respostas[3])),
+            BotaoResposta(respostas[4], () => verificarResposta(respostas[4])),
+            const SizedBox(height: 50),
+          ],
+        ),
       ),
     );
   }
